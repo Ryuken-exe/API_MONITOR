@@ -1,0 +1,5 @@
+New Exception :- requests.exceptions.RequestException
+the greater than sign is represented by > and the less than sign is represented by <
+.items()
+ljust center rjust = table alignment ke liye use hota hai string concept
+global = convert local variable into global easily
