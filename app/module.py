@@ -13,7 +13,8 @@ def check_api(api_name,url):
             "api_name" : api_name,
             "status" : checker,
             "status_code" : response.status_code,
-            "response_time_ms" : round(calc_time * 1000,2)
+            "response_time_ms" : round(calc_time * 1000,2),
+            "reason" : None
         }
         print(f"|{api_name.capitalize()} | {checker} | Status code: {response.status_code} | Response Time >> {calc_time * 1000:.2f} ms")
         return result
@@ -24,6 +25,6 @@ def check_api(api_name,url):
             "status" : "Down",
             "status_code" : "N/A",
             "response_time_ms" : "N/A",
-            "reason" : error
-        }
+            "reason" : "Error"
+}
         return failed_result

@@ -3,3 +3,11 @@ the greater than sign is represented by > and the less than sign is represented 
 .items()
 ljust center rjust = table alignment ke liye use hota hai string concept
 global = convert local variable into global easily
+
+apis = []
+name = input("ENTER YOUR API NAME > ")
+links = input("ENTER YOUR API LINK > ")
+apis.append([name,links])
+
+#Easy Methods of above method:
+apis = [[input("API NAME > "), input("API LINK > ")]]
