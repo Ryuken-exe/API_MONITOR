@@ -1,47 +1,62 @@
 import module
-total = 0
-success_counting = 0
-failed_api = 0
+import time
+from tabulate import tabulate
+from yaspin import yaspin
 try:
-    apis = [[input("API NAME > "), input("API LINK > ")]]
+    
+    # apis = [[input("API NAME > "), input("API LINK > ")]]
 
-    # dummy apis = [("Github","https://github.com/"),
-    #         ("Python","https://www.python.org/"),
-    #         ("Broken API", "http://this-host-should-not-exist.invalid"),
-    #         ("GOOGLE","https://www.google.com/")]
+    apis = [("Github","https://github.com/"),
+            ("Python","https://www.python.org/"),
+            ("Broken API", "http://this-host-should-not-exist.invalid"),
+            ("GOOGLE","https://www.google.com/")]
 
-
+    
     results = []
 
+    total = 0
+    success_counting = 0
+    failed_api = 0
+
     for api,links in apis:
-        result = module.check_api(api,links)
-        total += 1
 
-        if result:
-            results.append(result)
-            if result["status"] == "Up":
-                success_counting += 1
-            else:
-                failed_api += 1
+        with yaspin(text=f"checking : {api}....", color="cyan") as spinner:
+                
+            result = module.check_api(api,links)
+            total += 1
 
+            if result:
+                results.append(result)
 
+                if result["status"] == "Up":
+                    success_counting += 1
+                    spinner.ok("✔")
+
+                else:
+                    failed_api += 1
+                    spinner.fail("✘")
+    
     print("\n----- Dashboard -----")
-    print(f"Total Api : {total}")
-    print(f"Success API : {success_counting}")
-    print(f"Failed API : {failed_api}")
+    print(f"Total API    : {total}")
+    print(f"Success API  : {success_counting}")
+    print(f"Failed API   : {failed_api}")
 
-    print("\n----------")
+    print("\n----- API Execution Details -----")
 
-    print("| NAME \t | STATUS \t| STATUS_CODE \t| RESPONSE_TIME_MS \t| Reason |")
+    headers = ["NAME", "STATUS", "STATUS_CODE", "RESPONSE_TIME_MS", "REASON"]
 
-    for num,api in enumerate(results):
-        print(
-        api["api_name"].ljust(20),
-        api["status"].ljust(15),
-        str(api["status_code"]).ljust(15),
-        str(api["response_time_ms"]).ljust(15),
-        str(api["reason"]).ljust(15)
-    )
+    table_data = []
+
+    for api in results:
+        table_data.append([
+            api["api_name"],
+            api["status"],
+            api["status_code"],
+            api["response_time_ms"],
+            api["reason"]
+        ])
+
+    print(tabulate(table_data, headers=headers, tablefmt="fancy_grid"))
 
     print("----------")
 except ValueError:
