@@ -63,5 +63,7 @@ except ValueError:
     print("Enter Correct Values !")
 except KeyboardInterrupt:
     print("\nTry Again!!!")
+except NameError:
+    print("SOMETHING WENT WRONG \nPlease Check Again!!!")
 finally:
     print("Thank you!!!")
