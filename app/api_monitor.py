@@ -8,34 +8,32 @@ try:
 
     apis = [("Github","https://github.com/"),
             ("Python","https://www.python.org/"),
-            ("Broken API", "http://this-host-should-not-exist.invalid"),
+            ("Broken API","http://this-host-should-not-exist.invalid"),
             ("GOOGLE","https://www.google.com/")]
 
     
     results = []
-
     total = 0
     success_counting = 0
     failed_api = 0
 
-    for api,links in apis:
+    for api,url in apis:
 
         with yaspin(text=f"checking : {api}....", color="cyan") as spinner:
                 
-            result = module.check_api(api,links)
+            result = module.check_api(api,url)
             total += 1
 
-            if result:
-                results.append(result)
+            results.append(result)
 
-                if result["status"] == "Up":
+            if result["status"] == "Up":
                     success_counting += 1
                     spinner.ok("✔")
 
-                else:
-                    failed_api += 1
-                    spinner.fail("✘")
-    
+            else:
+                failed_api += 1
+                spinner.fail("✘")
+
     print("\n----- Dashboard -----")
     print(f"Total API    : {total}")
     print(f"Success API  : {success_counting}")
@@ -59,11 +57,11 @@ try:
     print(tabulate(table_data, headers=headers, tablefmt="fancy_grid"))
 
     print("----------")
-except ValueError:
-    print("Enter Correct Values !")
-except KeyboardInterrupt:
-    print("\nTry Again!!!")
-except NameError:
-    print("SOMETHING WENT WRONG \nPlease Check Again!!!")
-finally:
+except IndexError:
+    print("Sorry Index Not Available !")
+except KeyError:
+    print("KEY ERROR")
+except TypeError:
+    print("SOMETHING WENT WRONG!!!")
+else:
     print("Thank you!!!")
