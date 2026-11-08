@@ -11,25 +11,41 @@ def calc_api(url):
 
         calc_time = (end_time - start_time) * 1000
 
+        if 100 <= response.status_code and response.status_code <= 199:
+            reason = "Informational"
+
+        elif 200 <= response.status_code and response.status_code <= 299:
+            reason = "Successful"
+        
+        elif 300 <= response.status_code and response.status_code <= 399:
+            reason = "Redirection"
+
+        elif 400 <= response.status_code and response.status_code <= 499:
+            reason = "Client Error"
+
+        else:
+            reason = "Server Error"
+
         return {
             "status_code": response.status_code,
             "response_time_ms": f"{calc_time:.2f}",
-            "reason": "OK"
+            "reason": reason
         }
 
     
+    #Exception Part 
     except requests.exceptions.Timeout:
         reason = "Request Timeout"
 
     except requests.exceptions.InvalidURL:
-         reason = "URL IS INAVLID"
+        reason = "URL IS INAVLID"
 
     except requests.exceptions.ConnectionError:
-            reason = "Connection Failed"
+        reason = "Connection Failed"
 
     except requests.exceptions.RequestException:
-            reason = "Request Failed"
-   
+        reason = "Request Failed"
+
 
     end_time = time.perf_counter()
     calc_time = (end_time - start_time) * 1000
