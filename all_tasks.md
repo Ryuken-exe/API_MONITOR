@@ -6,19 +6,19 @@
 - [x] 2. `start_time`, `end_time` aur `calc_time` se `global` hatao.
 - [x] 3. Failed request ka response time bhi calculate karo.
 - [x] 4. `reason` ko dynamic banao, har baar `"OK"` mat rakho.
-- [ ] 5. HTTP 2xx, 4xx aur 5xx status codes ko properly handle karo.
+- [x] 5. HTTP 2xx, 4xx aur 5xx status codes ko properly handle karo.
 - [x] 6. Exception handling ko improve karo.
 - [x] 7. Invalid URL aur timeout errors ko properly handle karo.
 
-## `monitor.py`
+## `api_monitor.py`
 
-- [ ] 8. Multiple APIs input karne ka option add karo.
-- [ ] 9. `links` variable ka naam change karke `url` rakho.
-- [ ] 10. Unnecessary `if result:` condition remove karo.
-- [ ] 11. Empty API name aur URL ki validation karo.
-- [ ] 12. Invalid input handling improve karo.
-- [ ] 13. Exception handling ko specific banao.
-- [ ] 14. Dashboard mein total, success aur failed APIs ki counting verify karo.
+- [x] 8. Multiple APIs input karne ka option add karo.
+- [x] 9. `links` variable ka naam change karke `url` rakho.
+- [x] 10. Unnecessary `if result:` condition remove karo.
+- [x] 11. Empty API name aur URL ki validation karo.
+- [x] 12. Invalid input handling improve karo.
+- [x] 13. Exception handling ko specific banao.
+- [x] 14. Dashboard mein total, success aur failed APIs ki counting verify karo.
 
 ## Future improvements
 

@@ -1,112 +1,90 @@
-# Required modules ko import kar rahe hain
+
 import module
-import time
 from tabulate import tabulate
 from yaspin import yaspin
 
 try:
+    while True:
+        apis = [[input("Enter Your API NAME > ").strip(), input("Enter Your API LINK > ").strip()]]
+        # apis = [
+        #     ("Github", "https://github.com/"),
+        #     ("Python", "https://www.python.org/"),
+        #     ("Broken API", "http://this-host-should-not-exist.invalid"),
+        #     ("GOOGLE", "https://www.google.com/")
+        # ]
 
-    # Yahan APIs ki list banayi gayi hai, jisme API ka naam aur URL diya hai
-    # Agar chahe toh user se input() ke through bhi API name aur link le sakte hain
+        results = []
 
-    # apis = [[input("API NAME > "), input("API LINK > ")]]
+        total = 0
+        success_counting = 0
+        failed_api = 0
 
-    apis = [("Github","https://github.com/"),
-            ("Python","https://www.python.org/"),
-            ("Broken API","http://this-host-should-not-exist.invalid"),
-            ("GOOGLE","https://www.google.com/")]
+        for api, url in apis:
 
+            if api != "" and url != "":
 
-    # API checking ke results store karne ke liye empty list
-    results = []
+                with yaspin(text=f"checking : {api}....", color="cyan") as spinner:
 
-    # Total APIs ki counting ke liye variable
-    total = 0
+                    result = module.check_api(api, url)
 
-    # Successfully working APIs count karne ke liye
-    success_counting = 0
+                    total += 1
+                    results.append(result)
 
-    # Failed APIs count karne ke liye
-    failed_api = 0
+                    if result["status"] == "Up":
+                        success_counting += 1
+                        spinner.ok("✔")
 
-    # Loop ke through ek-ek API ko check karenge
-    for api,url in apis:
-
-        # API check hone tak terminal mein loading spinner show hoga
-        with yaspin(text=f"checking : {api}....", color="cyan") as spinner:
-
-            # check_api function API ka status check karega
-            result = module.check_api(api,url)
-
-            # Har API check hone par total count increase hoga
-            total += 1
-
-            # API ka result results list mein store karenge
-            results.append(result)
-
-            # Agar API ka status Up hai toh success count increase hoga
-            if result["status"] == "Up":
-                    success_counting += 1
-
-                    # Successful API ke liye green tick show hoga
-                    spinner.ok("✔")
+                    else:
+                        failed_api += 1
+                        spinner.fail("✘")
 
             else:
-                # Agar API working nahi hai toh failed count increase hoga
-                failed_api += 1
+                print("!!! Enter Correct API NAME AND URL !!!")
 
-                # Failed API ke liye cross symbol show hoga
-                spinner.fail("✘")
+        # Dashboard
+        print("\n----- Dashboard -----")
 
-    # API checking ke baad dashboard display karenge
-    print("\n----- Dashboard -----")
+        print(f"Total API    :  {total}")
+        print(f"Success API  :  {success_counting}")
+        print(f"Failed API   :  {failed_api}")
 
-    # Total APIs kitni check hui hain
-    print(f"Total API    : {total}")
+        # API Details
+        print("\n----- API Execution Details -----")
 
-    # Kitni APIs successfully working hain
-    print(f"Success API  : {success_counting}")
+        headers = [
+            "NAME",
+            "STATUS",
+            "STATUS_CODE",
+            "RESPONSE_TIME_MS",
+            "REASON"
+        ]
 
-    # Kitni APIs fail hui hain
-    print(f"Failed API   : {failed_api}")
+        table_data = []
 
-    # Har API ki detailed execution information display karenge
-    print("\n----- API Execution Details -----")
+        for api in results:
+            table_data.append([
+                api["api_name"],
+                api["status"],
+                api["status_code"],
+                api["response_time_ms"],
+                api["reason"]
+            ])
 
-    # Table ke column headings define kar rahe hain
-    headers = ["NAME", "STATUS", "STATUS_CODE", "RESPONSE_TIME_MS", "REASON"]
+        print(tabulate(table_data, headers=headers, tablefmt="fancy_grid"))
 
-    # Table ka data store karne ke liye empty list
-    table_data = []
+        print("----------")
 
-    # Results list se har API ki details extract karenge
-    for api in results:
-        table_data.append([
-            api["api_name"],          # API ka naam
-            api["status"],            # API ka current status (Up/Down)
-            api["status_code"],       # HTTP status code
-            api["response_time_ms"],  # Response aane mein laga time (milliseconds)
-            api["reason"]             # API fail ya success hone ka reason
-        ])
+        print("\n 1 = Repeat Or 2 = Close")
 
-    # Tabulate library ki help se formatted table print karenge
-    print(tabulate(table_data, headers=headers, tablefmt="fancy_grid"))
+        ask = int(input("\n > ").strip())
+        if ask != 1:
+            break
 
-    # Final separator print karenge
-    print("----------")
-
-# Agar list ya index available nahi hai toh IndexError handle hoga
-except IndexError:
-    print("Sorry Index Not Available !")
-
-# Agar dictionary mein required key nahi mili toh KeyError handle hoga
 except KeyError:
     print("KEY ERROR")
 
-# Agar kisi function ko incorrect data type mila toh TypeError handle hoga
 except TypeError:
     print("SOMETHING WENT WRONG!!!")
 
-# Agar try block successfully execute ho gaya toh else block chalega
 else:
     print("Thank you!!!")
