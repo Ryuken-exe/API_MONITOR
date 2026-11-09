@@ -1,4 +1,4 @@
-
+import json
 import requests
 import time
 
@@ -105,3 +105,7 @@ def check_api(api_name, url):
 
     # Final API result return kar rahe hain
     return result
+
+# Third Function
+def save_api(api):
+    pass
