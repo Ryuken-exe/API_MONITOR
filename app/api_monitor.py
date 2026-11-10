@@ -1,17 +1,17 @@
-
+import json
 import module
 from tabulate import tabulate
 from yaspin import yaspin
 
 try:
     while True:
-        apis = [[input("Enter Your API NAME > ").strip(), input("Enter Your API LINK > ").strip()]]
-        # apis = [
-        #     ("Github", "https://github.com/"),
-        #     ("Python", "https://www.python.org/"),
-        #     ("Broken API", "http://this-host-should-not-exist.invalid"),
-        #     ("GOOGLE", "https://www.google.com/")
-        # ]
+        # apis = [[input("Enter Your API NAME > ").strip(), input("Enter Your API LINK > ").strip()]]
+        apis = [
+            ("Github", "https://github.com/"),
+            ("Python", "https://www.python.org/"),
+            ("Broken API", "http://this-host-should-not-exist.invalid"),
+            ("GOOGLE", "https://www.google.com/")
+        ]
 
         results = []
 
@@ -73,6 +73,8 @@ try:
         print(tabulate(table_data, headers=headers, tablefmt="fancy_grid"))
 
         print("----------")
+        
+        module.save_api(results)
 
         print("\n 1 = Repeat Or 2 = Close")
 
@@ -80,11 +82,18 @@ try:
         if ask != 1:
             break
 
+except ValueError:
+    print("!!! PLEASE SELECT CORRECT VALUES !!!")
+
 except KeyError:
-    print("KEY ERROR")
+    print("!!! KEY ERROR !!!")
 
 except TypeError:
-    print("SOMETHING WENT WRONG!!!")
+    print("!!! SOMETHING WENT WRONG!!!")
+
+
+except FileNotFoundError:
+    print("!!! FILE NOT EXISTS !!! ")
 
 else:
     print("Thank you!!!")

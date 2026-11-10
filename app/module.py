@@ -97,6 +97,7 @@ def check_api(api_name, url):
     # API ki saari details ek dictionary mein store kar rahe hain
     result = {
         "api_name": api_name,
+        "api_url" : url,
         "status": checker,
         "status_code": status_code,
         "response_time_ms": api_result["response_time_ms"],
@@ -107,5 +108,14 @@ def check_api(api_name, url):
     return result
 
 # Third Function
-def save_api(api):
+def save_api(results):
+
+    with open("app/output.json","a") as file:
+     json.dump({"apis": results}, file, indent=4)
+    if file != "":
+        print("\nAPI Data Saved Successfully")
+    else:
+        print("Unsuccesfull")
+    
+def fetch_api():
     pass
