@@ -22,10 +22,10 @@
 
 ## Future improvements
 
-- [ ] 15. Continuous API monitoring add karo.
+- [x] 15. Continuous API monitoring add karo.
 - [ ] 16. Har API ko fixed interval par check karo.
 - [ ] 17. API uptime percentage calculate karo.
 - [ ] 18. Monitoring history maintain karo.
-- [ ] 19. Response time ke basis par slow APIs identify karo.
+- [x] 19. Response time ke basis par slow APIs identify karo.
 
 > Recommendation: Pehle 1–14 complete karo. Uske baad 15–19 par kaam karo.

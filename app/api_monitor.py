@@ -56,6 +56,7 @@ try:
             "STATUS",
             "STATUS_CODE",
             "RESPONSE_TIME_MS",
+            "API_STATUS",
             "REASON"
         ]
 
@@ -67,6 +68,7 @@ try:
                 api["status"],
                 api["status_code"],
                 api["response_time_ms"],
+                api["Api_Status"],
                 api["reason"]
             ])
 
