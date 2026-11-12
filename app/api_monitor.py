@@ -1,7 +1,11 @@
+
+import time
 import json
 import module
 from tabulate import tabulate
 from yaspin import yaspin
+from rich.progress import track
+from rich import print
 
 try:
     while True:
@@ -41,12 +45,17 @@ try:
             else:
                 print("!!! Enter Correct API NAME AND URL !!!")
 
+        
         # Dashboard
+
+        for i in track(range(100), description = "Porcessing..."):
+         time.sleep(0.05)
+
         print("\n----- Dashboard -----")
 
-        print(f"Total API    :  {total}")
-        print(f"Success API  :  {success_counting}")
-        print(f"Failed API   :  {failed_api}")
+        print(f"[white]Total API[/white]    :  [white]{total}[/white]")
+        print(f"[green]Success API[/green]  :  [green]{success_counting}[/green]")
+        print(f"[red]Failed API[/red]  :  \t[red]{failed_api}[/red]")
 
         # API Details
         print("\n----- API Execution Details -----")
@@ -68,8 +77,8 @@ try:
                 api["status"],
                 api["status_code"],
                 api["response_time_ms"],
-                api["Api_Status"],
-                api["reason"]
+                api["speed_status"],
+                api["http_reason"]
             ])
 
         print(tabulate(table_data, headers=headers, tablefmt="fancy_grid"))
@@ -87,11 +96,11 @@ try:
 except ValueError:
     print("!!! PLEASE SELECT CORRECT VALUES !!!")
 
-except KeyError:
-    print("!!! KEY ERROR !!!")
+# except KeyError:
+#     print("!!! KEY ERROR !!!")
 
-except TypeError:
-    print("!!! SOMETHING WENT WRONG!!!")
+# except TypeError:
+#     print("!!! SOMETHING WENT WRONG!!!")
 
 
 except FileNotFoundError:
