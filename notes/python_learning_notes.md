@@ -210,3 +210,10 @@ Available colors: `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, 
 ### Rich
 
 A Python library for building rich terminal applications: colored text, tables, progress bars, and professional dashboards.
+
+## 9. 
+
+## exit()
+
+Exit() function
+
