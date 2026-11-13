@@ -1,6 +1,7 @@
 import json
 import requests
 import time
+from urllib.parse import urlparse
 
 
 # FIRST FUNCTION
@@ -128,3 +129,16 @@ def save_api(results):
         json.dump({"apis": results}, file, indent=4)
 
     print("\nAPI Data Saved Successfully")
+
+# FOURTH FUNCTION
+def check_url(url):
+    valid = "Valid URL"
+    not_valid = "Invalid URL"
+    parsed = urlparse(url)
+    if parsed.scheme in ("http","https") and parsed.netloc:
+        return valid
+    else: 
+        return not_valid
+
+#FIVE FUNCTION
+"""SCHEDULE """

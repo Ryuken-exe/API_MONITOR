@@ -1,4 +1,4 @@
-
+from urllib.parse import urlparse
 import time
 import json
 import module
@@ -9,13 +9,17 @@ from rich import print
 
 try:
     while True:
-        # apis = [[input("Enter Your API NAME > ").strip(), input("Enter Your API LINK > ").strip()]]
-        apis = [
-            ("Github", "https://github.com/"),
-            ("Python", "https://www.python.org/"),
-            ("Broken API", "http://this-host-should-not-exist.invalid"),
-            ("GOOGLE", "https://www.google.com/")
-        ]
+        apis = [[
+            input("Enter Your API NAME > ").strip(),
+            input("Enter Your API LINK > ").strip()
+        ]]
+        
+        # apis = [
+        #     ("Github", "https://github.com/"),
+        #     ("Python", "https://www.python.org/"),
+        #     ("Broken API", "http://this-host-should-not-exist.invalid"),
+        #     ("GOOGLE", "https://www.google.com/")
+        # ]
 
         results = []
 
@@ -25,39 +29,44 @@ try:
 
         for api, url in apis:
 
-            if api != "" and url != "":
+            checking =  module.check_url(url)
 
-                with yaspin(text=f"checking : {api}....", color="cyan") as spinner:
+            if checking == "Valid URL":
 
-                    result = module.check_api(api, url)
+                with yaspin(
+                        text=f"checking : {api}....",
+                        color="cyan"
+                    ) as spinner:
 
-                    total += 1
-                    results.append(result)
+                        result = module.check_api(api, url)
 
-                    if result["status"] == "Up":
-                        success_counting += 1
-                        spinner.ok("✔")
+                        total += 1
+                        results.append(result)
 
-                    else:
-                        failed_api += 1
-                        spinner.fail("✘")
+                        if result["status"] == "Up":
+                            success_counting += 1
+                            spinner.ok("✔")
+
+                        else:
+                            failed_api += 1
+                            spinner.fail("✘")
 
             else:
                 print("!!! Enter Correct API NAME AND URL !!!")
 
-        
         # Dashboard
 
-        for i in track(range(100), description = "Porcessing..."):
-         time.sleep(0.05)
+        for i in track(range(100), description="Processing..."):
+            time.sleep(0.05)
 
         print("\n----- Dashboard -----")
 
-        print(f"[white]Total API[/white]    :  [white]{total}[/white]")
-        print(f"[green]Success API[/green]  :  [green]{success_counting}[/green]")
-        print(f"[red]Failed API[/red]  :  \t[red]{failed_api}[/red]")
+        print(f"[white]Total API[/white] : [white]{total}[/white]")
+        print(f"[green]Success API[/green] : [green]{success_counting}[/green]")
+        print(f"[red]Failed API[/red] : [red]{failed_api}[/red]")
 
         # API Details
+
         print("\n----- API Execution Details -----")
 
         headers = [
@@ -84,27 +93,31 @@ try:
         print(tabulate(table_data, headers=headers, tablefmt="fancy_grid"))
 
         print("----------")
-        
+
         module.save_api(results)
-
+        
         print("\n 1 = Repeat Or 2 = Close")
+            
 
-        ask = int(input("\n > ").strip())
-        if ask != 1:
-            break
+        while True:
 
-except ValueError:
-    print("!!! PLEASE SELECT CORRECT VALUES !!!")
+         try:
+            
+            ask = int(input("\n > ").strip())
 
-# except KeyError:
-#     print("!!! KEY ERROR !!!")
-
-# except TypeError:
-#     print("!!! SOMETHING WENT WRONG!!!")
+            if ask == 1:
+                print("Repeating")
+                break
+            elif ask == 2:
+                exit()
+            else:
+                raise ValueError("!!! Choose Between 1 or 2 Only !!!")
+         except ValueError as e:
+             print(e)
 
 
 except FileNotFoundError:
-    print("!!! FILE NOT EXISTS !!! ")
+    print("!!! FILE NOT EXISTS !!!")
 
 else:
     print("Thank you!!!")
