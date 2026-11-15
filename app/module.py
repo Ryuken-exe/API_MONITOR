@@ -1,7 +1,12 @@
+import os
 import json
 import requests
 import time
 from urllib.parse import urlparse
+from tabulate import tabulate
+from yaspin import yaspin
+from rich.progress import track
+from rich import print
 
 
 # FIRST FUNCTION
@@ -58,6 +63,10 @@ def check_api_response(url):
         }
 
     # Handling request exceptions
+    except requests.TooManyRedirects:
+        http_reason = "TooManyRedirects"
+        http_category = "API/Backend Error"
+
     except requests.exceptions.Timeout:
         http_reason = "Request Timeout"
         http_category = "Network Error"
@@ -99,6 +108,9 @@ def check_api(api_name, url):
     elif 200 <= status_code < 300:
         api_health = "Up"
 
+    elif 300 <= status_code < 400:
+        api_health = "Redirect"
+
     elif 400 <=  status_code < 500:
         api_health =  "Client Error"
 
@@ -113,7 +125,7 @@ def check_api(api_name, url):
         "api_url": url,
         "status": api_health,
         "status_code": status_code,
-        "Http http_category" : api_response["http_category"],
+        "http_category" : api_response["http_category"],
         "response_time_ms": api_response["response_time_ms"],
         "speed_status" : api_response["status"],
         "http_reason": api_response["http_reason"]
@@ -125,6 +137,10 @@ def check_api(api_name, url):
 # THIRD FUNCTION
 def save_api(results):
 
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+
+    file_path = os.path.join(base_dir,"output.json")
+
     with open("app/output.json", "w") as file:
         json.dump({"apis": results}, file, indent=4)
 
@@ -134,11 +150,104 @@ def save_api(results):
 def check_url(url):
     valid = "Valid URL"
     not_valid = "Invalid URL"
-    parsed = urlparse(url)
+    parsed = urlparse(url.strip())
     if parsed.scheme in ("http","https") and parsed.netloc:
         return valid
     else: 
         return not_valid
 
 #FIVE FUNCTION
-"""SCHEDULE """
+# def repeat_api(apis):
+#     schedule.every().day.at("23:58").do(run_monitoring,apis)
+
+
+#MAIN FUNCTIONS 
+def run_monitoring(apis):
+    try:
+            results = []
+
+            total = 0
+            success_counting = 0
+            failed_api = 0
+
+            for api, url in apis:
+              
+              
+
+                checking =  check_url(url)
+                total = len(apis)
+
+                if checking == "Valid URL":
+
+                    with yaspin(
+                            text=f"checking : {api}....",
+                            color="cyan"
+                        ) as spinner:
+
+                            result = check_api(api, url)
+
+                            results.append(result)
+
+                            if result["status"] == "Up":
+                                success_counting += 1
+                                spinner.ok("✔")
+
+                            else:
+                                failed_api += 1
+                                spinner.fail("✘")
+
+                else:
+                    print("!!! Enter Correct API NAME AND URL !!!")
+                    failed_api += 1
+
+            # Dashboard
+
+            for i in track(range(100), description="Processing..."):
+                time.sleep(0.05)
+
+            print("\n----- Dashboard -----")
+
+            print(f"[white]Total API[/white] : [white]{total}[/white]")
+            print(f"[green]Success API[/green] : [green]{success_counting}[/green]")
+            print(f"[red]Failed API[/red] : [red]{failed_api}[/red]")
+
+            # API Details
+
+            print("\n----- API Execution Details -----")
+
+            headers = [
+                "NAME",
+                "STATUS",
+                "STATUS_CODE",
+                "RESPONSE_TIME_MS",
+                "API_STATUS",
+                "REASON"
+            ]
+
+            table_data = []
+
+            for api in results:
+                table_data.append([
+                    api["api_name"],
+                    api["status"],
+                    api["status_code"],
+                    api["response_time_ms"],
+                    api["speed_status"],
+                    api["http_reason"]
+                ])
+
+            print(tabulate(table_data, headers=headers, tablefmt="fancy_grid"))
+
+            print("----------")
+
+            save_api(results)
+            
+            
+    except ValueError as e:
+        print(e)
+
+    except FileNotFoundError:
+        print("!!! FILE NOT EXISTS !!!")
+
+    else:
+        print("Thank you!!!")

@@ -217,3 +217,15 @@ A Python library for building rich terminal applications: colored text, tables, 
 
 Exit() function
 
+1. __file__
+Ye current Python file ka path batata hai.
+
+Example: module.py ka location.
+
+2. os.path.dirname()
+- Ye file ke path se uski directory ka path deta hai.
+
+3. os.path.join()
+Ye do paths ko properly join karta hai.
+
+Isse correct file path create hota hai.
