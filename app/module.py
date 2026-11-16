@@ -141,7 +141,7 @@ def save_api(results):
 
     file_path = os.path.join(base_dir,"output.json")
 
-    with open("app/output.json", "w") as file:
+    with open(file_path, "w") as file:
         json.dump({"apis": results}, file, indent=4)
 
     print("\nAPI Data Saved Successfully")
@@ -155,10 +155,6 @@ def check_url(url):
         return valid
     else: 
         return not_valid
-
-#FIVE FUNCTION
-# def repeat_api(apis):
-#     schedule.every().day.at("23:58").do(run_monitoring,apis)
 
 
 #MAIN FUNCTIONS 

@@ -18,10 +18,14 @@ apis = [
 module.run_monitoring(apis)
 
 
-#FIVE FUNCTION
+#repeting task
 def repeat_api(apis):
-    schedule.every().day.at("22:51").do(module.run_monitoring,apis)
+    schedule.every(10).seconds.do(module.run_monitoring,apis)
     print("\n API Scheduler Started!!!!")
+
+
+
+repeat_api(apis)
 
 
 try:
