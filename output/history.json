@@ -1,0 +1,72 @@
+[
+    {
+        "timestamp": "2026-12-04T00:44:30.795007+00:00",
+        "apis": [
+            {
+                "api_name": "GitHub",
+                "api_url": "https://api.github.com",
+                "status_code": 200,
+                "response_time_ms": 718.47,
+                "http_category": "2xx",
+                "http_reason": "Successful",
+                "speed_status": "Very Slow",
+                "status": "Up"
+            },
+            {
+                "api_name": "JSONPlaceholder",
+                "api_url": "https://jsonplaceholder.typicode.com/posts/1",
+                "status_code": 200,
+                "response_time_ms": 735.49,
+                "http_category": "2xx",
+                "http_reason": "Successful",
+                "speed_status": "Very Slow",
+                "status": "Up"
+            },
+            {
+                "api_name": "Google",
+                "api_url": "https://www.google.com",
+                "status_code": 200,
+                "response_time_ms": 771.97,
+                "http_category": "2xx",
+                "http_reason": "Successful",
+                "speed_status": "Very Slow",
+                "status": "Up"
+            }
+        ]
+    },
+    {
+        "timestamp": "2026-12-04T00:45:01.497927+00:00",
+        "apis": [
+            {
+                "api_name": "JSONPlaceholder",
+                "api_url": "https://jsonplaceholder.typicode.com/posts/1",
+                "status_code": 200,
+                "response_time_ms": 550.82,
+                "http_category": "2xx",
+                "http_reason": "Successful",
+                "speed_status": "Very Slow",
+                "status": "Up"
+            },
+            {
+                "api_name": "GitHub",
+                "api_url": "https://api.github.com",
+                "status_code": 200,
+                "response_time_ms": 581.18,
+                "http_category": "2xx",
+                "http_reason": "Successful",
+                "speed_status": "Very Slow",
+                "status": "Up"
+            },
+            {
+                "api_name": "Google",
+                "api_url": "https://www.google.com",
+                "status_code": 200,
+                "response_time_ms": 674.09,
+                "http_category": "2xx",
+                "http_reason": "Successful",
+                "speed_status": "Very Slow",
+                "status": "Up"
+            }
+        ]
+    }
+]
