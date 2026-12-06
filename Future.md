@@ -1,0 +1,5 @@
+High impact, quick to do
+Alerts when an API goes down. Send a Telegram bot, Discord webhook, or email message when a status changes from Up to Down. This turns it from a script into a real monitoring tool. A Telegram or Discord webhook takes about 20 lines with requests.
+A web dashboard. Build a small Flask or FastAPI page that reads history.json and shows uptime and response-time charts (Chart.js). A screenshot of it in your README makes the repo much more eye-catching.
+CLI arguments. Use argparse or typer for --once, --interval 10, --add-url, and --config. This replaces editing config.py and looks more professional.
+Unit tests. Use pytest for url_validator, analytics, and api_checker (mock the HTTP calls with responses or unittest.mock). Tests are one of the strongest signals to recruiters.
